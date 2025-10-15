@@ -1,0 +1,584 @@
+{
+  "id": "TaxonomyTree_StrategyAttributes_GLOBAL_V3",
+  "Name": "Strategy Attributes Taxonomy",
+  "FirmId": "",
+  "Version": 3,
+  "GlobalConfigHash": "",
+  "Root": {
+    "Name": "Strategy Attributes",
+    "FullPath": "$.StrategyAttributes",
+    "RelativePath": null,
+    "Level": 0,
+    "IsLeaf": false,
+    "IsOverriden": false,
+    "IsCustom": false,
+    "IsOverridable": false,
+    "FirmId": null,
+    "Children": [
+      {
+        "Name": "General Info",
+        "FullPath": "$.StrategyAttributes.GeneralInfo",
+        "RelativePath": null,
+        "Level": 1,
+        "IsLeaf": false,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [
+          {
+            "Name": "SymbolId",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          },
+          {
+            "Name": "FirmName",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          },
+          {
+            "Name": "StrategyName",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          }
+        ],
+        "ValidOptions": null
+      },
+      {
+        "Name": "Investment Style",
+        "FullPath": "$.StrategyAttributes.InvestmentStyle",
+        "RelativePath": null,
+        "Level": 1,
+        "IsLeaf": false,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [
+          {
+            "Name": "AssetAllocation",
+            "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": [
+              "BottomUp",
+              "TopDown"
+            ]
+          }
+        ],
+        "ValidOptions": null
+      }
+    ],
+    "ValidOptions": null
+  },
+  "PathMap": {
+    "$.StrategyAttributes": {
+      "Name": "Strategy Attributes",
+      "FullPath": "$.StrategyAttributes",
+      "RelativePath": null,
+      "Level": 0,
+      "IsLeaf": false,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [
+        {
+          "Name": "General Info",
+          "FullPath": "$.StrategyAttributes.GeneralInfo",
+          "RelativePath": null,
+          "Level": 1,
+          "IsLeaf": false,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [
+            {
+              "Name": "SymbolId",
+              "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+              "RelativePath": null,
+              "Level": 2,
+              "IsLeaf": true,
+              "IsOverriden": false,
+              "IsCustom": false,
+              "IsOverridable": false,
+              "FirmId": null,
+              "Children": [],
+              "ValidOptions": null
+            },
+            {
+              "Name": "FirmName",
+              "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+              "RelativePath": null,
+              "Level": 2,
+              "IsLeaf": true,
+              "IsOverriden": false,
+              "IsCustom": false,
+              "IsOverridable": false,
+              "FirmId": null,
+              "Children": [],
+              "ValidOptions": null
+            },
+            {
+              "Name": "StrategyName",
+              "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+              "RelativePath": null,
+              "Level": 2,
+              "IsLeaf": true,
+              "IsOverriden": false,
+              "IsCustom": false,
+              "IsOverridable": false,
+              "FirmId": null,
+              "Children": [],
+              "ValidOptions": null
+            }
+          ],
+          "ValidOptions": null
+        },
+        {
+          "Name": "Investment Style",
+          "FullPath": "$.StrategyAttributes.InvestmentStyle",
+          "RelativePath": null,
+          "Level": 1,
+          "IsLeaf": false,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [
+            {
+              "Name": "AssetAllocation",
+              "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+              "RelativePath": null,
+              "Level": 2,
+              "IsLeaf": true,
+              "IsOverriden": false,
+              "IsCustom": false,
+              "IsOverridable": false,
+              "FirmId": null,
+              "Children": [],
+              "ValidOptions": [
+                "BottomUp",
+                "TopDown"
+              ]
+            }
+          ],
+          "ValidOptions": null
+        }
+      ],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.GeneralInfo": {
+      "Name": "General Info",
+      "FullPath": "$.StrategyAttributes.GeneralInfo",
+      "RelativePath": null,
+      "Level": 1,
+      "IsLeaf": false,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [
+        {
+          "Name": "SymbolId",
+          "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+          "RelativePath": null,
+          "Level": 2,
+          "IsLeaf": true,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [],
+          "ValidOptions": null
+        },
+        {
+          "Name": "FirmName",
+          "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+          "RelativePath": null,
+          "Level": 2,
+          "IsLeaf": true,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [],
+          "ValidOptions": null
+        },
+        {
+          "Name": "StrategyName",
+          "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+          "RelativePath": null,
+          "Level": 2,
+          "IsLeaf": true,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [],
+          "ValidOptions": null
+        }
+      ],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.GeneralInfo.SymbolId": {
+      "Name": "SymbolId",
+      "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+      "RelativePath": null,
+      "Level": 2,
+      "IsLeaf": true,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.GeneralInfo.FirmName": {
+      "Name": "FirmName",
+      "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+      "RelativePath": null,
+      "Level": 2,
+      "IsLeaf": true,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.GeneralInfo.StrategyName": {
+      "Name": "StrategyName",
+      "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+      "RelativePath": null,
+      "Level": 2,
+      "IsLeaf": true,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.InvestmentStyle": {
+      "Name": "Investment Style",
+      "FullPath": "$.StrategyAttributes.InvestmentStyle",
+      "RelativePath": null,
+      "Level": 1,
+      "IsLeaf": false,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [
+        {
+          "Name": "AssetAllocation",
+          "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+          "RelativePath": null,
+          "Level": 2,
+          "IsLeaf": true,
+          "IsOverriden": false,
+          "IsCustom": false,
+          "IsOverridable": false,
+          "FirmId": null,
+          "Children": [],
+          "ValidOptions": [
+            "BottomUp",
+            "TopDown"
+          ]
+        }
+      ],
+      "ValidOptions": null
+    },
+    "$.StrategyAttributes.InvestmentStyle.AssetAllocation": {
+      "Name": "AssetAllocation",
+      "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+      "RelativePath": null,
+      "Level": 2,
+      "IsLeaf": true,
+      "IsOverriden": false,
+      "IsCustom": false,
+      "IsOverridable": false,
+      "FirmId": null,
+      "Children": [],
+      "ValidOptions": [
+        "BottomUp",
+        "TopDown"
+      ]
+    }
+  },
+  "LevelMap": {
+    "0": [
+      {
+        "Name": "Strategy Attributes",
+        "FullPath": "$.StrategyAttributes",
+        "RelativePath": null,
+        "Level": 0,
+        "IsLeaf": false,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [
+          {
+            "Name": "General Info",
+            "FullPath": "$.StrategyAttributes.GeneralInfo",
+            "RelativePath": null,
+            "Level": 1,
+            "IsLeaf": false,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [
+              {
+                "Name": "SymbolId",
+                "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+                "RelativePath": null,
+                "Level": 2,
+                "IsLeaf": true,
+                "IsOverriden": false,
+                "IsCustom": false,
+                "IsOverridable": false,
+                "FirmId": null,
+                "Children": [],
+                "ValidOptions": null
+              },
+              {
+                "Name": "FirmName",
+                "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+                "RelativePath": null,
+                "Level": 2,
+                "IsLeaf": true,
+                "IsOverriden": false,
+                "IsCustom": false,
+                "IsOverridable": false,
+                "FirmId": null,
+                "Children": [],
+                "ValidOptions": null
+              },
+              {
+                "Name": "StrategyName",
+                "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+                "RelativePath": null,
+                "Level": 2,
+                "IsLeaf": true,
+                "IsOverriden": false,
+                "IsCustom": false,
+                "IsOverridable": false,
+                "FirmId": null,
+                "Children": [],
+                "ValidOptions": null
+              }
+            ],
+            "ValidOptions": null
+          },
+          {
+            "Name": "Investment Style",
+            "FullPath": "$.StrategyAttributes.InvestmentStyle",
+            "RelativePath": null,
+            "Level": 1,
+            "IsLeaf": false,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [
+              {
+                "Name": "AssetAllocation",
+                "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+                "RelativePath": null,
+                "Level": 2,
+                "IsLeaf": true,
+                "IsOverriden": false,
+                "IsCustom": false,
+                "IsOverridable": false,
+                "FirmId": null,
+                "Children": [],
+                "ValidOptions": [
+                  "BottomUp",
+                  "TopDown"
+                ]
+              }
+            ],
+            "ValidOptions": null
+          }
+        ],
+        "ValidOptions": null
+      }
+    ],
+    "1": [
+      {
+        "Name": "General Info",
+        "FullPath": "$.StrategyAttributes.GeneralInfo",
+        "RelativePath": null,
+        "Level": 1,
+        "IsLeaf": false,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [
+          {
+            "Name": "SymbolId",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          },
+          {
+            "Name": "FirmName",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          },
+          {
+            "Name": "StrategyName",
+            "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": null
+          }
+        ],
+        "ValidOptions": null
+      },
+      {
+        "Name": "Investment Style",
+        "FullPath": "$.StrategyAttributes.InvestmentStyle",
+        "RelativePath": null,
+        "Level": 1,
+        "IsLeaf": false,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [
+          {
+            "Name": "AssetAllocation",
+            "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+            "RelativePath": null,
+            "Level": 2,
+            "IsLeaf": true,
+            "IsOverriden": false,
+            "IsCustom": false,
+            "IsOverridable": false,
+            "FirmId": null,
+            "Children": [],
+            "ValidOptions": [
+              "BottomUp",
+              "TopDown"
+            ]
+          }
+        ],
+        "ValidOptions": null
+      }
+    ],
+    "2": [
+      {
+        "Name": "SymbolId",
+        "FullPath": "$.StrategyAttributes.GeneralInfo.SymbolId",
+        "RelativePath": null,
+        "Level": 2,
+        "IsLeaf": true,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [],
+        "ValidOptions": null
+      },
+      {
+        "Name": "FirmName",
+        "FullPath": "$.StrategyAttributes.GeneralInfo.FirmName",
+        "RelativePath": null,
+        "Level": 2,
+        "IsLeaf": true,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [],
+        "ValidOptions": null
+      },
+      {
+        "Name": "StrategyName",
+        "FullPath": "$.StrategyAttributes.GeneralInfo.StrategyName",
+        "RelativePath": null,
+        "Level": 2,
+        "IsLeaf": true,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [],
+        "ValidOptions": null
+      },
+      {
+        "Name": "AssetAllocation",
+        "FullPath": "$.StrategyAttributes.InvestmentStyle.AssetAllocation",
+        "RelativePath": null,
+        "Level": 2,
+        "IsLeaf": true,
+        "IsOverriden": false,
+        "IsCustom": false,
+        "IsOverridable": false,
+        "FirmId": null,
+        "Children": [],
+        "ValidOptions": [
+          "BottomUp",
+          "TopDown"
+        ]
+      }
+    ]
+  }
+}

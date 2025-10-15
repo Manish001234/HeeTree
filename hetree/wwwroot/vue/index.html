@@ -1,0 +1,469 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Nested Drag & Drop Demo (Dynamic PathMap + Booleans)</title>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vuedraggable@4.1.0/dist/vuedraggable.umd.min.js"></script>
+
+    <style>
+        :root {
+            --card: #fff;
+            --bg: #eef1f5;
+            --border: #d8dee6;
+            --ink: #222;
+            --muted: #667182;
+            --primary: #1677ff;
+            --primary-ink: #fff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            padding: 28px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0 0 16px;
+            font-weight: 650;
+        }
+
+        #app {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 22px 26px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: #fff;
+            border: 1px solid #e1e6ee;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin: 6px 0;
+            cursor: grab;
+            transition: background 0.18s ease;
+        }
+
+            li:hover {
+                background: #fafcff;
+            }
+
+        ul ul {
+            margin-left: 26px;
+            border-left: 2px solid #e6ebf2;
+            padding-left: 12px;
+        }
+
+        .sortable-ghost {
+            opacity: 0.35;
+        }
+
+        .node-inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .label-and-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .node-label {
+            font-weight: 600;
+            color: #2a303b;
+            cursor: pointer;
+        }
+
+            .node-label:hover {
+                color: var(--primary);
+            }
+
+        .editable-input {
+            font-size: 15px;
+            padding: 4px 6px;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            border: none;
+            color: var(--primary-ink);
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+            .add-btn:hover {
+                filter: brightness(0.95);
+            }
+
+        /* Boolean checkboxes */
+        .bool-flags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-top: 4px;
+            margin-left: 24px;
+        }
+
+        .bool-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #555;
+        }
+
+            .bool-item input {
+                accent-color: var(--primary);
+                cursor: pointer;
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+            .card h3 {
+                margin: 0 0 10px;
+                font-size: 16px;
+                font-weight: 650;
+                color: #111827;
+            }
+
+        pre {
+            font-size: 12px;
+            color: #1f2937;
+            background: #fbfdff;
+            border: 1px solid #e6ebf2;
+            padding: 10px;
+            border-radius: 6px;
+            max-height: 320px;
+            overflow: auto;
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .human-log {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 320px;
+            overflow: auto;
+        }
+
+        .log-item {
+            background: #f7faff;
+            border: 1px solid #e2e9f5;
+            border-left: 4px solid var(--primary);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+            .log-item small {
+                color: var(--muted);
+            }
+    </style>
+</head>
+<body>
+    <h2>Nested Drag & Drop Demo</h2>
+
+    <div id="app">
+        <nested-list v-if="list.length" v-model="list"></nested-list>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Dynamic PathMap</h3>
+                <pre>{{ JSON.stringify(prettyPathMap, null, 2) }}</pre>
+            </div>
+            <div class="card">
+                <h3>Change Log (Patch)</h3>
+                <div class="human-log" style="margin-bottom:10px;">
+                    <div class="log-item" v-for="(e,i) in humanLog" :key="i">
+                        <div><b>{{ e.kind.toUpperCase() }}</b> — {{ e.title }}</div>
+                        <small v-if="e.details">{{ e.details }}</small>
+                    </div>
+                </div>
+                <pre>{{ JSON.stringify(patchOps, null, 2) }}</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+  const { createApp, defineComponent, ref, watch, computed, nextTick } = Vue;
+  const draggable = vuedraggable;
+  const nestedGroup = { name: 'nested', pull: true, put: true };
+
+  const genId = () => 'n_' + Math.random().toString(36).slice(2, 10);
+
+  function buildIndexById(nodes, parentPath = "", level = 0, index = {}) {
+    if (!Array.isArray(nodes)) return index;
+    for (const n of nodes) {
+      const seg = n.Name.replace(/\s+/g,'');
+      const path = parentPath ? `${parentPath}.${seg}` : `$.${seg}`;
+      index[n._id] = {
+        id: n._id, name: n.Name, path, level
+      };
+      if (n.Children?.length) buildIndexById(n.Children, path, level+1, index);
+    }
+    return index;
+  }
+
+  function buildPathMap(nodes, parentPath = "", level = 0, map = {}) {
+    if (!Array.isArray(nodes)) return map;
+    for (const n of nodes) {
+      const seg = n.Name.replace(/\s+/g,'');
+      const fullPath = parentPath ? `${parentPath}.${seg}` : `$.${seg}`;
+      map[fullPath] = {
+        Name: n.Name,
+        FullPath: fullPath,
+        Level: level,
+        IsLeaf: n.IsLeaf || false,
+        IsOverriden: n.IsOverriden || false,
+        IsCustom: n.IsCustom || false,
+        IsOverridable: n.IsOverridable || false,
+        Children: (n.Children || []).map(c => ({ Name: c.Name }))
+      };
+      if (n.Children?.length) buildPathMap(n.Children, fullPath, level+1, map);
+    }
+    return map;
+  }
+
+  const clone = obj => JSON.parse(JSON.stringify(obj));
+
+  function diffIndexes(prevIdx, nextIdx) {
+    const ops = [], human = [];
+    const prevIds = new Set(Object.keys(prevIdx));
+    const nextIds = new Set(Object.keys(nextIdx));
+
+    for (const id of nextIds) {
+      if (!prevIds.has(id)) {
+        const n = nextIdx[id];
+        ops.push({ op: 'add', path: n.path, value: { Name: n.name } });
+        human.push({ kind: 'add', title: `Added "${n.name}"`, details: `at ${n.path}` });
+      }
+    }
+    for (const id of prevIds) {
+      if (!nextIds.has(id)) {
+        const p = prevIdx[id];
+        ops.push({ op: 'remove', path: p.path });
+        human.push({ kind: 'remove', title: `Removed "${p.name}"`, details: `from ${p.path}` });
+      }
+    }
+    for (const id of prevIds) {
+      if (!nextIds.has(id)) continue;
+      const p = prevIdx[id], n = nextIdx[id];
+      if (p.path !== n.path) {
+        ops.push({ op: 'remove', path: p.path });
+        ops.push({ op: 'add', path: n.path, value: { Name: n.name } });
+        human.push({ kind: 'move', title: `Moved "${n.name}"`, details: `from ${p.path} → ${n.path}` });
+      }
+      if (p.name !== n.name) {
+        ops.push({ op: 'replace', path: n.path, value: { Name: n.name } });
+        human.push({ kind: 'replace', title: `Renamed "${p.name}" → "${n.name}"`, details: `at ${n.path}` });
+      }
+    }
+    return { ops, human };
+  }
+
+  function normalizeNode(node) {
+    if (!node || typeof node !== 'object') return null;
+    return {
+      _id: node._id || genId(),
+      Name: node.Name || 'Unnamed',
+      IsLeaf: node.IsLeaf || false,
+      IsOverriden: node.IsOverriden || false,
+      IsCustom: node.IsCustom || false,
+      IsOverridable: node.IsOverridable || false,
+      Children: Array.isArray(node.Children) ? node.Children.map(normalizeNode).filter(Boolean) : []
+    };
+  }
+
+  async function loadInitialTree() {
+    const res = await fetch('./globalConfig.json');
+    const data = await res.json();
+    const root = data.Root || (data.LevelMap && data.LevelMap['0']?.[0]);
+    return root ? [normalizeNode(root)] : [];
+  }
+
+  const NestedList = defineComponent({
+    name: 'NestedList',
+    props: { modelValue: Array },
+    emits: ['update:modelValue', 'tree-changed'],
+    components: { draggable },
+    setup(props, { emit }) {
+      const list = ref(props.modelValue || []);
+      const editing = ref(null);
+
+      function addChild(node) {
+        if (!node.Children) node.Children = [];
+        node.Children.push({
+          _id: genId(),
+          Name: 'New Node',
+          IsLeaf: false,
+          IsOverriden: false,
+          IsCustom: false,
+          IsOverridable: false,
+          Children: []
+        });
+        emit('update:modelValue', list.value);
+        emit('tree-changed');
+      }
+      function startEdit(n) {
+        editing.value = n;
+        n._temp = n.Name;
+        nextTick(() => {
+          const el = document.querySelector('input[data-editing="1"]');
+          if (el) el.select();
+        });
+      }
+      function finishEdit(n) {
+        if (n._temp?.trim()) n.Name = n._temp.trim();
+        delete n._temp;
+        editing.value = null;
+        emit('update:modelValue', list.value);
+        emit('tree-changed');
+      }
+      function onChange() {
+        emit('update:modelValue', list.value);
+        emit('tree-changed');
+      }
+
+      return { list, addChild, startEdit, finishEdit, onChange, editing, nestedGroup };
+    },
+    template: `
+      <draggable
+        v-model="list"
+        :group="nestedGroup"
+        item-key="_id"
+        tag="ul"
+        animation="200"
+        @change="onChange"
+      >
+        <template #item="{ element }">
+          <li v-if="element">
+            <div class="label-and-actions">
+              <template v-if="editing === element">
+                <input
+                  v-model="element._temp"
+                  class="editable-input"
+                  data-editing="1"
+                  @keyup.enter="finishEdit(element)"
+                  @blur="finishEdit(element)"
+                />
+              </template>
+              <template v-else>
+                <span class="node-label" @dblclick="startEdit(element)">
+                  {{ element.Name }}
+                </span>
+              </template>
+
+              <button class="add-btn" @click="addChild(element)">+</button>
+            </div>
+
+            <!-- Boolean checkboxes -->
+            <div class="bool-flags">
+              <label class="bool-item"><input type="checkbox" v-model="element.IsLeaf" />IsLeaf</label>
+              <label class="bool-item"><input type="checkbox" v-model="element.IsOverriden" />IsOverriden</label>
+              <label class="bool-item"><input type="checkbox" v-model="element.IsCustom" />IsCustom</label>
+              <label class="bool-item"><input type="checkbox" v-model="element.IsOverridable" />IsOverridable</label>
+            </div>
+
+            <nested-list
+              v-if="element.Children && element.Children.length"
+              v-model="element.Children"
+              @tree-changed="$emit('tree-changed')"
+            />
+          </li>
+        </template>
+      </draggable>
+    `
+  });
+
+  loadInitialTree().then(initial => {
+    createApp({
+      components: { NestedList },
+      setup() {
+        const tree = ref(initial);
+        const prettyPathMap = computed(() => buildPathMap(tree.value));
+        const prevIndex = ref(buildIndexById(tree.value));
+        const patchOps = ref([]);
+        const humanLog = ref([]);
+
+        let debounce = null;
+        const onTreeChanged = () => {
+          clearTimeout(debounce);
+          debounce = setTimeout(() => {
+            const nextIndex = buildIndexById(tree.value);
+            const { ops, human } = diffIndexes(prevIndex.value, nextIndex);
+            if (ops.length) {
+              patchOps.value = patchOps.value.concat(ops);
+              humanLog.value = human.concat(humanLog.value).slice(0, 200);
+            }
+            prevIndex.value = nextIndex;
+          }, 80);
+        };
+
+        watch(tree, onTreeChanged, { deep: true });
+
+        return { list: tree, prettyPathMap, patchOps, humanLog };
+      },
+      template: `
+        <nested-list v-if="list.length" v-model="list" @tree-changed=""></nested-list>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Dynamic PathMap</h3>
+            <pre>{{ JSON.stringify(prettyPathMap, null, 2) }}</pre>
+          </div>
+          <div class="card">
+            <h3>Change Log (Patch)</h3>
+            <div class="human-log" style="margin-bottom:10px;">
+              <div class="log-item" v-for="(e,i) in humanLog" :key="i">
+                <div><b>{{ e.kind.toUpperCase() }}</b> — {{ e.title }}</div>
+                <small v-if="e.details">{{ e.details }}</small>
+              </div>
+            </div>
+            <pre>{{ JSON.stringify(patchOps, null, 2) }}</pre>
+          </div>
+        </div>
+      `
+    }).mount('#app');
+  });
+    </script>
+</body>
+</html>
